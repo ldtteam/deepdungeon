@@ -3,7 +3,7 @@ plugins {
     id 'eclipse'
     id 'idea'
     id 'maven-publish'
-    id 'net.neoforged.gradle.userdev' version '7.0.145'
+    id 'net.neoforged.gradle.userdev' version '7.0.185'
 }
 
 tasks.named('wrapper', Wrapper).configure {
@@ -20,10 +20,6 @@ group = mod_group_id
 
 repositories {
     mavenLocal()
-    maven {
-        name 'LDTTeam - Modding'
-        url 'https://ldtteam.jfrog.io/ldtteam/modding/'
-    }
 }
 
 base {
@@ -73,7 +69,7 @@ runs {
         systemProperty 'forge.enabledGameTestNamespaces', project.mod_id
     }
 
-    data {
+    clientData {
         // example of overriding the workingDirectory set in configureEach above, uncomment if you want to use it
         // workingDirectory project.file('run-data')
 
@@ -123,8 +119,6 @@ dependencies {
     // For more info:
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
-
-    implementation "com.ldtteam:domum-ornamentum:${project.domumOrnamentumVersion}"
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.
